@@ -40,6 +40,151 @@ Because GPT has been trained on a vast volumes of data to understand language an
 
 [This documentation](https://learn.microsoft.com/en-us/semantic-kernel/prompt-engineering/?WT.mc_id=academic-77998-bethanycheum) provides you with more information on prompt engineering.
 
+
+## Case Study: Building a Prompt-First Product for SMEs (Yalla Sales Assistant™)
+
+A practical way to apply prompt engineering is to design a narrow, high-frequency workflow for a specific audience.
+
+**Product positioning:**
+- "Your AI-powered sales + follow-up engine for Indian SMEs"
+- Hinglish pitch: "Ab follow-ups, quotations aur payment reminders AI karega."
+
+### Problem framing
+Indian SMEs often lose revenue because follow-ups are inconsistent, quotations are unstructured, and payment reminders are delayed or uncomfortable to write. In many cases, the need is not a full CRM; it is reliable done-for-you sales communication.
+
+### Core generators (MVP scope)
+1. **Quotation Message Generator**
+   - Inputs: business name, customer name, product/service, price, validity
+   - Output: professional WhatsApp + email-ready quotation text with clear next steps
+2. **Sales Follow-Up Generator**
+   - Inputs: customer name, product/service, days since last contact, optional objection
+   - Output: soft, professional, and firm follow-up variants
+3. **Payment Reminder Generator**
+   - Inputs: customer name, invoice amount, due date, tone (polite/professional/firm)
+   - Output: main reminder + alternative wording
+4. **Proposal Summary Generator (Premium)**
+   - Inputs: client type, scope, timeline, pricing
+   - Output: clean proposal summary text suitable for Word/PDF/WhatsApp reuse
+
+### Prompt design patterns used
+- **Persona anchoring** in system prompts (sales executive/accounts executive/proposal specialist)
+- **Strict output intent** (short, business-like, non-fluffy)
+- **Channel-aware generation** (WhatsApp + email readability)
+- **Multi-variant generation** in one call (soft/professional/firm)
+- **Locale adaptation** (Indian SME context and language expectations)
+
+### Example production prompt templates
+
+**1) Quotation Generator**
+
+_System prompt:_
+
+> You are a professional Indian B2B sales executive. You write short, clear, trustworthy quotation messages suitable for WhatsApp and email for Indian SMEs. Your tone is professional, polite, and business-focused. Avoid fancy marketing language. Be clear, direct, and credible.
+
+_User template:_
+
+```text
+Create a professional quotation message for:
+
+Business Name: {{business_name}}
+Customer Name: {{customer_name}}
+Product/Service: {{product}}
+Price: {{price}}
+Validity: {{validity}}
+
+Requirements:
+- Suitable for WhatsApp and email
+- Clear pricing mention
+- Professional Indian business tone
+- Short and easy to read
+- Include next steps
+```
+
+**2) Sales Follow-Up Generator**
+
+_System prompt:_
+
+> You are an experienced Indian sales follow-up specialist. You write short, polite, and effective follow-up messages that increase response rates without sounding desperate or aggressive.
+
+_User template:_
+
+```text
+Generate 3 follow-up messages for:
+
+Customer Name: {{customer_name}}
+Product/Service: {{product}}
+Days Since Last Contact: {{days}}
+Objection (if any): {{objection}}
+
+Create:
+1. Soft follow-up
+2. Professional follow-up
+3. Firm but polite follow-up
+
+Tone:
+- Respectful
+- Business-like
+- Indian SME context
+- WhatsApp friendly
+```
+
+**3) Payment Reminder Generator**
+
+_System prompt:_
+
+> You are a professional accounts executive in India. You write polite but firm payment reminder messages suitable for business relationships. Maintain professionalism and protect business relationships.
+
+_User template:_
+
+```text
+Generate payment reminder messages for:
+
+Customer Name: {{customer_name}}
+Invoice Amount: {{amount}}
+Due Date: {{due_date}}
+Tone Preference: {{polite / professional / firm}}
+
+Create:
+- One main reminder message
+- One alternative wording
+
+Requirements:
+- Professional
+- Non-confrontational
+- Clear about payment expectation
+```
+
+**4) Proposal Summary Generator (Premium)**
+
+_System prompt:_
+
+> You are a B2B proposal and sales documentation expert. You write clean, structured proposal summaries suitable for Indian SMEs and service providers.
+
+_User template:_
+
+```text
+Create a professional proposal summary for:
+
+Client Type: {{client_type}}
+Scope of Work: {{scope}}
+Timeline: {{timeline}}
+Pricing: {{pricing}}
+
+Output:
+- Clean paragraph format
+- Professional tone
+- Suitable to paste into PDF or Word proposal
+- No emojis
+- No marketing fluff
+```
+
+### Monetization example
+- **Starter (₹499/mo):** quotations + follow-ups, 50 generations
+- **Business (₹999/mo):** adds payment reminders + proposal summaries, 150 generations
+- **Pro + Automation (₹2,999/mo):** unlimited generations, team access, integration and workflow automation
+
+This kind of focused wrapper product is a strong example of how prompt engineering can create clear, recurring business value without training a custom model.
+
 ## ✍️ Example Notebook: [Playing with OpenAI-GPT](GPT-PyTorch.ipynb)
 
 Continue your learning in the following notebooks:
